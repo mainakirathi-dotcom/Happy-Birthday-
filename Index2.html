@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Vee</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+        font-family: 'Courier New', monospace;
+        color: #5fcf64e4;
+    }
+
+    canvas {
+        display: block;
+    }
+
+    .message {
+        position: absolute;
+        top: 10%;
+        width: 100%;
+        text-align: center;
+        font-size: 2.5em;
+        font-weight: bold;
+        text-shadow: 0 0 10px #5fcf64e4;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { opacity: 0.8; }
+        to { opacity: 1; }
+    }
+
+    .sub {
+        font-size: 1.2em;
+        margin-top: 10px;
+    }
+
+    .qr {
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="message">
+   From Msk Wishing you a very
+    HAPPY BIRTHDAY Vivian 🎉💚
+    As Albert Schweitzer said: 'Happiness is the only thing that multiplies when you share it.'
+     May your day be filled with joy, laughter, and unforgettable moments. 
+     Here's to another year of amazing adventures and cherished memories. 
+     Happy Birthday once again! 🎂🎈
+     OS to MD , Msk 💚
+    <div class="sub">This is the day the Lord has made; let us rejoice and be glad in it.Psalm 118:24</div>
+</div>
+
+<div class="qr">
+    <div id="qrcode"></div>
+    <p>Happy turning💚</p>
+</div>
+
+
+
+<script>
+    // MATRIX EFFECT
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#00ff00";
+        ctx.font = fontSize + "px monospace";
+
+        for (let i = 0; i < drops.length; i++) {
+            const text = letters.charAt(Math.floor(Math.random() * letters.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+        }
+    }
+
+    setInterval(drawMatrix, 33);
+
+    // QR CODE (PUT YOUR WEBSITE LINK HERE)
+    const websiteLink = "https://your-website-link-here.com";
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: websiteLink,
+        width: 150,
+        height: 150,
+        colorDark: "#00ff00",
+        colorLight: "#000000"
+    });
+</script>
+
+</body>
+</html>
